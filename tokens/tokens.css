@@ -1,0 +1,56 @@
+/*
+ * ninja-design 0.1.0
+ * Generated from tokens/tokens.json by scripts/build.mjs. Do not edit by hand.
+ *
+ * Every token as a plain custom property, for a project that does not use
+ * Tailwind. A Tailwind project imports theme.css instead, not both.
+ */
+
+:root {
+	/* Colour */
+	--color-bg: oklch(0.17 0.01 260);
+	--color-surface: oklch(0.22 0.012 260);
+	--color-border: oklch(0.32 0.012 260);
+	--color-text: oklch(0.93 0.005 260);
+	--color-muted: oklch(0.7 0.01 260);
+	--color-accent: oklch(0.79 0.12 302);
+	--color-win: oklch(0.72 0.13 240);
+	--color-loss: oklch(0.66 0.17 25);
+	--color-ok: oklch(0.76 0.15 150);
+	--color-warn: oklch(0.8 0.14 80);
+	--color-team-blue: oklch(0.7 0.12 245);
+	--color-team-red: oklch(0.66 0.16 20);
+
+	/* Type */
+	--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--text-xs: 0.75rem;
+	--text-xs--line-height: calc(1 / 0.75);
+	--text-sm: 0.875rem;
+	--text-sm--line-height: calc(1.25 / 0.875);
+	--text-base: 1rem;
+	--text-base--line-height: calc(1.5 / 1);
+	--text-lg: 1.125rem;
+	--text-lg--line-height: calc(1.75 / 1.125);
+	--text-2xl: 1.5rem;
+	--text-2xl--line-height: calc(2 / 1.5);
+	--text-3xl: 1.875rem;
+	--text-3xl--line-height: calc(2.25 / 1.875);
+	--text-4xl: 2.25rem;
+	--text-4xl--line-height: calc(2.5 / 2.25);
+	--font-weight-normal: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--tracking-wide: 0.025em;
+
+	/* Shape and space */
+	--spacing: 0.25rem;
+	--radius-sm: 0.25rem;
+	--radius-lg: 0.5rem;
+	--radius-full: calc(infinity * 1px);
+	--container-2xl: 42rem;
+	--container-6xl: 72rem;
+
+	/* Elevation */
+	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}

@@ -1,0 +1,627 @@
+/*
+ * The patterns in DESIGN.md, written in plain CSS with only the tokens.
+ *
+ * This is an illustration of how a project without Tailwind writes them. It
+ * is not part of the package's interface: do not import it from a project.
+ * Each rule names the Tailwind classes the site uses for the same thing.
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+table {
+	margin: 0;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+/* ------------------------------------------------------------------ layout */
+
+.page {
+	max-width: var(--container-6xl);
+	margin-inline: auto;
+	padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+}
+
+.site-header {
+	background: var(--color-surface);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.site-header > div {
+	max-width: var(--container-6xl);
+	margin-inline: auto;
+	padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+	display: flex;
+	align-items: center;
+	gap: calc(var(--spacing) * 6);
+}
+
+.site-name {
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-accent);
+	text-decoration: none;
+}
+
+.specimen {
+	margin-top: calc(var(--spacing) * 12);
+}
+
+.specimen > * + * {
+	margin-top: calc(var(--spacing) * 4);
+}
+
+.line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--spacing) * 2);
+}
+
+.grid {
+	display: grid;
+	gap: calc(var(--spacing) * 4);
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+/* -------------------------------------------------------------------- type */
+
+/* text-2xl font-semibold */
+.heading-page {
+	font-size: var(--text-2xl);
+	line-height: var(--text-2xl--line-height);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* text-lg font-semibold */
+.heading-section {
+	font-size: var(--text-lg);
+	line-height: var(--text-lg--line-height);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* text-xs font-medium tracking-wide text-muted uppercase */
+.heading-label {
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+	font-weight: var(--font-weight-medium);
+	letter-spacing: var(--tracking-wide);
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.text-sm {
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+}
+
+.text-xs {
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+}
+
+.muted {
+	color: var(--color-muted);
+}
+
+.strong {
+	font-weight: var(--font-weight-semibold);
+}
+
+.numeric {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.win {
+	color: var(--color-win);
+}
+
+.loss {
+	color: var(--color-loss);
+}
+
+/* ------------------------------------------------------------------- links */
+
+/* text-accent hover:underline */
+.link {
+	color: var(--color-accent);
+	text-decoration: none;
+}
+
+.link:hover {
+	text-decoration: underline;
+}
+
+/* text-muted underline-offset-4 hover:text-text hover:underline */
+.link-quiet {
+	color: var(--color-muted);
+	text-decoration: none;
+	text-underline-offset: 4px;
+}
+
+.link-quiet:hover {
+	color: var(--color-text);
+	text-decoration: underline;
+}
+
+/* ----------------------------------------------------------------- buttons */
+
+/* h-9 rounded bg-accent px-4 text-sm font-medium text-bg */
+.button {
+	height: calc(var(--spacing) * 9);
+	padding-inline: calc(var(--spacing) * 4);
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: var(--color-accent);
+	color: var(--color-bg);
+	font-size: var(--text-sm);
+	font-weight: var(--font-weight-medium);
+}
+
+/* h-12 rounded-lg px-6 text-base */
+.button-large {
+	height: calc(var(--spacing) * 12);
+	padding-inline: calc(var(--spacing) * 6);
+	border-radius: var(--radius-lg);
+	font-size: var(--text-base);
+}
+
+/* h-9 rounded border border-border bg-surface px-3 text-sm */
+.button-secondary {
+	height: calc(var(--spacing) * 9);
+	padding-inline: calc(var(--spacing) * 3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+	font-size: var(--text-sm);
+}
+
+/* hover:border-accent */
+.button-secondary:hover {
+	border-color: var(--color-accent);
+}
+
+/* rounded p-1 text-muted hover:bg-bg hover:text-text */
+.button-icon {
+	display: inline-flex;
+	padding: var(--spacing);
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: none;
+	color: var(--color-muted);
+}
+
+.button-icon:hover {
+	background: var(--color-bg);
+	color: var(--color-text);
+}
+
+/* ------------------------------------------------------------------ fields */
+
+/* h-9 rounded border border-border bg-bg px-3 text-sm placeholder:text-muted
+   focus:border-accent focus:outline-none */
+.input,
+.select {
+	height: calc(var(--spacing) * 9);
+	padding-inline: calc(var(--spacing) * 3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: var(--color-bg);
+	font-size: var(--text-sm);
+}
+
+.select {
+	padding-inline: calc(var(--spacing) * 2);
+}
+
+.input::placeholder {
+	color: var(--color-muted);
+	opacity: 1;
+}
+
+.input:focus,
+.select:focus {
+	border-color: var(--color-accent);
+	outline: none;
+}
+
+/* h-12 rounded-lg bg-surface px-4 text-base */
+.input-large {
+	height: calc(var(--spacing) * 12);
+	padding-inline: calc(var(--spacing) * 4);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	font-size: var(--text-base);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------ segments and tabs */
+
+.segments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing);
+}
+
+/* block rounded border px-3 py-1.5 text-sm; border-border bg-surface
+   hover:text-accent */
+.segments a {
+	display: block;
+	padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+	color: inherit;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+	text-decoration: none;
+}
+
+.segments a:hover {
+	color: var(--color-accent);
+}
+
+/* border-accent bg-accent text-bg */
+.segments a[aria-current] {
+	border-color: var(--color-accent);
+	background: var(--color-accent);
+	color: var(--color-bg);
+}
+
+/* flex gap-1 border-b border-border */
+.tabs {
+	display: flex;
+	gap: var(--spacing);
+	border-bottom: 1px solid var(--color-border);
+}
+
+/* -mb-px border-b-2 px-3 py-2 text-sm; border-transparent text-muted
+   hover:text-text */
+.tabs a {
+	margin-bottom: -1px;
+	padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+	border-bottom: 2px solid transparent;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+	text-decoration: none;
+}
+
+.tabs a:hover {
+	color: var(--color-text);
+}
+
+/* border-accent text-text */
+.tabs a[aria-current] {
+	border-bottom-color: var(--color-accent);
+	color: var(--color-text);
+}
+
+/* -------------------------------------------------------------- containers */
+
+/* rounded border border-border bg-surface px-4 py-3 */
+.card {
+	padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+}
+
+/* rounded-lg border border-border bg-surface p-4 */
+.card-large {
+	padding: calc(var(--spacing) * 4);
+	border-radius: var(--radius-lg);
+}
+
+.card-flush {
+	padding: 0;
+}
+
+/* border-b border-border px-4 py-3 font-semibold */
+.card-header {
+	padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+	border-bottom: 1px solid var(--color-border);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* flex flex-wrap items-center gap-x-4 gap-y-3 rounded border border-l-4
+   border-border bg-surface px-4 py-3 */
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+	padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+	border: 1px solid var(--color-border);
+	border-left-width: 4px;
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+}
+
+.row > div {
+	width: calc(var(--spacing) * 28);
+}
+
+/* border-l-win, border-l-loss */
+.row-win {
+	border-left-color: var(--color-win);
+}
+
+.row-loss {
+	border-left-color: var(--color-loss);
+}
+
+.row .push {
+	width: auto;
+	margin-left: auto;
+}
+
+/* block size-14 rounded bg-bg: the square a missing icon leaves */
+.icon-placeholder {
+	position: relative;
+	width: calc(var(--spacing) * 14);
+	height: calc(var(--spacing) * 14);
+	border-radius: var(--radius-sm);
+	background: var(--color-bg);
+}
+
+/* ------------------------------------------------------------- small marks */
+
+/* rounded-full border px-2.5 py-0.5 text-xs; border-border text-muted */
+.pill {
+	padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-full);
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+}
+
+/* border-accent/40 bg-accent/10 text-accent */
+.pill-accent {
+	border-color: oklch(from var(--color-accent) l c h / 0.4);
+	background: oklch(from var(--color-accent) l c h / 0.1);
+	color: var(--color-accent);
+}
+
+/* rounded border border-border px-1 text-[10px] leading-4 text-muted */
+.tag {
+	padding-inline: var(--spacing);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	color: var(--color-muted);
+	font-size: 10px;
+	line-height: calc(var(--spacing) * 4);
+	white-space: nowrap;
+}
+
+/* absolute -right-1.5 -bottom-1.5 min-w-5 rounded-full border border-border
+   bg-bg px-1 text-center text-[11px] leading-[18px] font-semibold */
+.count {
+	position: absolute;
+	right: calc(var(--spacing) * -1.5);
+	bottom: calc(var(--spacing) * -1.5);
+	min-width: calc(var(--spacing) * 5);
+	padding-inline: var(--spacing);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-full);
+	background: var(--color-bg);
+	font-size: 11px;
+	line-height: 18px;
+	font-weight: var(--font-weight-semibold);
+	text-align: center;
+}
+
+/* size-2.5 shrink-0 rounded-full */
+.dot {
+	flex-shrink: 0;
+	width: calc(var(--spacing) * 2.5);
+	height: calc(var(--spacing) * 2.5);
+	border-radius: var(--radius-full);
+}
+
+.dot-critical {
+	background: var(--color-loss);
+}
+
+.dot-warning {
+	background: var(--color-warn);
+}
+
+.dot-information {
+	background: var(--color-muted);
+}
+
+.dot-maintenance {
+	background: var(--color-accent);
+}
+
+/* size-10 rounded-full bg-ok/15, holding size-3 rounded-full bg-ok */
+.halo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(var(--spacing) * 10);
+	height: calc(var(--spacing) * 10);
+	border-radius: var(--radius-full);
+	background: oklch(from var(--color-ok) l c h / 0.15);
+}
+
+.halo > span {
+	width: calc(var(--spacing) * 3);
+	height: calc(var(--spacing) * 3);
+	border-radius: var(--radius-full);
+	background: var(--color-ok);
+}
+
+/* ------------------------------------------------------------------ tables */
+
+/* overflow-x-auto */
+.table-box {
+	overflow-x: auto;
+}
+
+/* w-full text-sm */
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+}
+
+/* text-left text-xs text-muted; px-2 py-2 font-medium */
+.table th {
+	padding: calc(var(--spacing) * 2);
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+	font-weight: var(--font-weight-medium);
+	text-align: left;
+}
+
+.table td {
+	padding: calc(var(--spacing) * 2);
+}
+
+/* px-4 on the first and last cell */
+.table :is(th, td):first-child {
+	padding-left: calc(var(--spacing) * 4);
+}
+
+.table :is(th, td):last-child {
+	padding-right: calc(var(--spacing) * 4);
+}
+
+.table .numeric {
+	text-align: right;
+}
+
+/* divide-y divide-border */
+.table tbody tr + tr {
+	border-top: 1px solid var(--color-border);
+}
+
+/* bg-accent/10 shadow-[inset_3px_0_0_var(--color-accent)] */
+.table tr[aria-current] {
+	background: oklch(from var(--color-accent) l c h / 0.1);
+	box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+/* h-1 w-16 rounded-full bg-bg, holding h-1 rounded-full bg-muted */
+.bar {
+	width: calc(var(--spacing) * 16);
+	height: var(--spacing);
+	margin-top: var(--spacing);
+	border-radius: var(--radius-full);
+	background: var(--color-bg);
+}
+
+.bar > span {
+	display: block;
+	height: var(--spacing);
+	border-radius: var(--radius-full);
+	background: var(--color-muted);
+}
+
+/* ---------------------------------------------------------------- floating */
+
+/* rounded border border-border bg-bg/95 px-2 py-1 text-xs whitespace-nowrap
+   shadow-lg */
+.tooltip {
+	display: inline-block;
+	padding: var(--spacing) calc(var(--spacing) * 2);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: oklch(from var(--color-bg) l c h / 0.95);
+	box-shadow: var(--shadow-lg);
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+	white-space: nowrap;
+}
+
+/* A dialog shown in place, so the page can show it without opening one.
+   rounded shadow-2xl, over backdrop:bg-bg/75 */
+.dialog-stage {
+	padding: calc(var(--spacing) * 8);
+	border-radius: var(--radius-sm);
+	background:
+		linear-gradient(oklch(from var(--color-bg) l c h / 0.75) 0 0),
+		repeating-linear-gradient(
+			135deg,
+			var(--color-surface) 0 12px,
+			var(--color-border) 12px 13px
+		);
+}
+
+.dialog {
+	max-width: 28rem;
+	margin-inline: auto;
+	border-radius: var(--radius-sm);
+	box-shadow: var(--shadow-2xl);
+}
+
+/* ------------------------------------------------------- this page's own */
+
+.swatch {
+	overflow: hidden;
+	padding: 0;
+}
+
+.swatch > span {
+	display: block;
+	height: calc(var(--spacing) * 16);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.swatch > div {
+	padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+}
+
+.swatch code,
+.scale code {
+	font-size: var(--text-xs);
+	color: var(--color-muted);
+}
+
+.scale > div {
+	display: flex;
+	align-items: baseline;
+	gap: calc(var(--spacing) * 4);
+}
+
+.scale code {
+	flex: 0 0 7rem;
+}
+
+.mark {
+	width: calc(var(--spacing) * 12);
+	height: calc(var(--spacing) * 12);
+}

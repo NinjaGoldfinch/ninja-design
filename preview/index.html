@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>ninja-design preview</title>
+		<link rel="icon" href="../assets/mark.svg" />
+		<link rel="stylesheet" href="../tokens/tokens.css" />
+		<link rel="stylesheet" href="../tokens/base.css" />
+		<link rel="stylesheet" href="preview.css" />
+	</head>
+	<body>
+		<header class="site-header">
+			<div>
+				<a class="site-name" href="#top">ninja-design</a>
+				<span class="text-sm muted" id="version"></span>
+			</div>
+		</header>
+
+		<main class="page" id="top">
+			<h1 class="heading-page">Every token and pattern on one page</h1>
+			<p class="muted" style="margin-top: calc(var(--spacing) * 2)">
+				Plain CSS, using only the tokens. The rules are in DESIGN.md. The examples are made
+				up.
+			</p>
+
+			<section class="specimen" aria-labelledby="s-colour">
+				<h2 class="heading-section" id="s-colour">Colour</h2>
+				<div class="grid" id="swatches"></div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-type">
+				<h2 class="heading-section" id="s-type">Type</h2>
+				<div class="scale">
+					<div>
+						<code>--text-4xl</code>
+						<span style="font-size: var(--text-4xl); line-height: var(--text-4xl--line-height)" class="strong">Front page heading</span>
+					</div>
+					<div>
+						<code>--text-2xl</code>
+						<span class="heading-page">Page heading</span>
+					</div>
+					<div>
+						<code>--text-lg</code>
+						<span class="heading-section">Section heading</span>
+					</div>
+					<div>
+						<code>--text-base</code>
+						<span>Prose, and the lead under a heading</span>
+					</div>
+					<div>
+						<code>--text-sm</code>
+						<span class="text-sm">Tables, rows and controls: the working size</span>
+					</div>
+					<div>
+						<code>--text-xs</code>
+						<span class="text-xs muted">Meta: 31 minutes · 2 days ago</span>
+					</div>
+					<div>
+						<code>label</code>
+						<span class="heading-label">Label heading</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-controls">
+				<h2 class="heading-section" id="s-controls">Buttons and fields</h2>
+				<div class="line">
+					<button class="button" type="button">Search</button>
+					<button class="button-secondary" type="button">Apply</button>
+					<button class="button-icon" type="button" aria-label="Show more">
+						<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+							<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</button>
+					<a class="link" href="#top">An action link</a>
+					<a class="link-quiet text-sm" href="#top">A quiet link</a>
+				</div>
+				<div class="line">
+					<label>
+						<span class="visually-hidden">Name</span>
+						<input class="input" placeholder="Game name #TAG" />
+					</label>
+					<label>
+						<span class="visually-hidden">Queue</span>
+						<select class="select">
+							<option>All queues</option>
+							<option>Ranked Solo/Duo</option>
+						</select>
+					</label>
+				</div>
+				<div class="line">
+					<label>
+						<span class="visually-hidden">Name, large</span>
+						<input class="input input-large" placeholder="The large pair, on the page" />
+					</label>
+					<button class="button button-large" type="button">Search</button>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-views">
+				<h2 class="heading-section" id="s-views">Choosing between views</h2>
+				<nav aria-label="Segments">
+					<ul class="segments">
+						<li><a href="#s-views" aria-current="page">All roles</a></li>
+						<li><a href="#s-views">Top</a></li>
+						<li><a href="#s-views">Jungle</a></li>
+						<li><a href="#s-views">Middle</a></li>
+					</ul>
+				</nav>
+				<nav class="tabs" aria-label="Tabs">
+					<a href="#s-views" aria-current="page">Scoreboard</a>
+					<a href="#s-views">Timeline</a>
+				</nav>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-marks">
+				<h2 class="heading-section" id="s-marks">Small marks</h2>
+				<div class="line">
+					<span class="pill pill-accent">Patch 16.23</span>
+					<span class="pill">1,204,551 ranked games analysed</span>
+					<span class="tag">Low sample</span>
+				</div>
+				<div class="line text-sm">
+					<span class="dot dot-critical"></span>Critical
+					<span class="dot dot-warning"></span>Warning
+					<span class="dot dot-information"></span>Information
+					<span class="dot dot-maintenance"></span>Maintenance
+					<span class="halo"><span></span></span>All systems running
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-containers">
+				<h2 class="heading-section" id="s-containers">Cards and rows</h2>
+				<div class="grid">
+					<div class="card">
+						<p class="heading-label" style="font-weight: var(--font-weight-normal)">Ranked Solo/Duo</p>
+						<p class="heading-section" style="margin-top: var(--spacing)">
+							Emerald II <span class="text-sm muted" style="font-weight: var(--font-weight-normal)">41 LP</span>
+						</p>
+						<p class="text-sm muted">88W 79L · <span style="color: var(--color-text)">53%</span></p>
+					</div>
+					<div class="card card-large">
+						<h3 class="heading-label">Server status</h3>
+						<p class="line text-sm" style="margin-top: calc(var(--spacing) * 3); font-weight: var(--font-weight-medium)">
+							<span class="dot dot-warning"></span>One open incident
+						</p>
+						<p class="text-xs muted" style="margin-top: calc(var(--spacing) * 3)">Checked 2 minutes ago</p>
+					</div>
+				</div>
+				<article class="row row-win">
+					<div class="text-sm">
+						<p class="strong win">Victory</p>
+						<p class="muted">Ranked Solo/Duo</p>
+						<p class="text-xs muted">31:07 · 2 days ago</p>
+					</div>
+					<span class="icon-placeholder"><span class="count">16</span></span>
+					<div class="text-sm">
+						<p class="strong">9 / <span class="loss">3</span> / 11</p>
+						<p class="muted">6.67 KDA</p>
+						<p class="text-xs muted">214 CS (6.9/min)</p>
+					</div>
+					<div class="push"><a class="link-quiet text-sm" href="#top">Details</a></div>
+				</article>
+				<article class="row row-loss">
+					<div class="text-sm">
+						<p class="strong loss">Defeat</p>
+						<p class="muted">Ranked Flex</p>
+						<p class="text-xs muted">24:40 · 3 days ago</p>
+					</div>
+					<span class="icon-placeholder"><span class="count">13</span></span>
+					<div class="text-sm">
+						<p class="strong">2 / <span class="loss">7</span> / 5</p>
+						<p class="muted">1.00 KDA</p>
+						<p class="text-xs muted">160 CS (6.5/min)</p>
+					</div>
+					<div class="push"><a class="link-quiet text-sm" href="#top">Details</a></div>
+				</article>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-table">
+				<h2 class="heading-section" id="s-table">Table</h2>
+				<div class="card card-flush">
+					<h3 class="card-header">Blue team <span class="win text-sm">Victory</span></h3>
+					<div class="table-box">
+						<table class="table">
+							<thead>
+								<tr>
+									<th scope="col">Player</th>
+									<th scope="col">KDA</th>
+									<th scope="col">Damage</th>
+									<th scope="col" class="numeric">Gold</th>
+									<th scope="col" class="numeric">CS</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Example One</td>
+									<td>4 / 2 / 9</td>
+									<td>
+										<span class="numeric">18,204</span>
+										<div class="bar" aria-hidden="true"><span style="width: 62%"></span></div>
+									</td>
+									<td class="numeric">11,870</td>
+									<td class="numeric">201</td>
+								</tr>
+								<tr aria-current="true">
+									<td class="strong">Example Two</td>
+									<td>9 / 3 / 11</td>
+									<td>
+										<span class="numeric">29,361</span>
+										<div class="bar" aria-hidden="true"><span style="width: 100%"></span></div>
+									</td>
+									<td class="numeric">14,032</td>
+									<td class="numeric">214</td>
+								</tr>
+								<tr>
+									<td>Example Three</td>
+									<td>1 / 5 / 14</td>
+									<td>
+										<span class="numeric">7,950</span>
+										<div class="bar" aria-hidden="true"><span style="width: 27%"></span></div>
+									</td>
+									<td class="numeric">8,415</td>
+									<td class="numeric">38</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-floating">
+				<h2 class="heading-section" id="s-floating">Things that float</h2>
+				<div class="line">
+					<span class="tooltip"><span class="muted">14:00</span> · Blue ahead by 1,250</span>
+					<span class="text-sm muted">A tooltip: the only shadow on an ordinary page.</span>
+				</div>
+				<div class="dialog-stage">
+					<div class="card dialog">
+						<h3 class="strong">A modal dialog</h3>
+						<p class="text-sm muted" style="margin-top: var(--spacing)">
+							Shown in place here. The backdrop is the page colour at 75%.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-mark">
+				<h2 class="heading-section" id="s-mark">The mark</h2>
+				<div class="line">
+					<img class="mark" src="../assets/mark.svg" alt="The mark: a pale purple N on a purple square" />
+					<span class="text-sm muted">Its three colours are not tokens yet. See “Not decided” in DESIGN.md.</span>
+				</div>
+			</section>
+		</main>
+
+		<script src="tokens.js"></script>
+		<script>
+			const data = window.NINJA_DESIGN;
+			document.getElementById('version').textContent =
+				`${data.version} · the site at ${data.baseline.commit.slice(0, 7)}, ${data.baseline.committed}`;
+			const grid = document.getElementById('swatches');
+			for (const colour of data.colours) {
+				const card = document.createElement('div');
+				card.className = 'card swatch';
+				const chip = document.createElement('span');
+				chip.style.background = `var(${colour.name})`;
+				const body = document.createElement('div');
+				const name = document.createElement('p');
+				name.className = 'text-sm strong';
+				name.textContent = colour.name.replace('--color-', '');
+				const value = document.createElement('p');
+				const code = document.createElement('code');
+				code.textContent = `${colour.value} · ${colour.hex} · ${colour.onBg}`;
+				value.append(code);
+				const use = document.createElement('p');
+				use.className = 'text-xs muted';
+				use.style.marginTop = 'var(--spacing)';
+				use.textContent = colour.use;
+				body.append(name, value, use);
+				card.append(chip, body);
+				grid.append(card);
+			}
+		</script>
+	</body>
+</html>

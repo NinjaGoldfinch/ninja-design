@@ -1,0 +1,27 @@
+/*
+ * ninja-design: the base rules every page starts from. Written by hand.
+ *
+ * The first, second and last rules are the site's own base layer. The font
+ * and the line height are what the site inherits from Tailwind's reset,
+ * written out for a project that has no reset.
+ *
+ * Plain CSS:   @import 'ninja-design/tokens.css';
+ *              @import 'ninja-design/base.css';
+ * Tailwind 4:  @import 'ninja-design/base.css' layer(base);
+ */
+
+html {
+	color-scheme: dark;
+}
+
+body {
+	background-color: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-sans);
+	line-height: 1.5;
+}
+
+/* The page behind an open modal dialog stays put. */
+html:has(dialog:modal) {
+	overflow: hidden;
+}

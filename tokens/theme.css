@@ -1,0 +1,28 @@
+/*
+ * ninja-design 0.1.0
+ * Generated from tokens/tokens.json by scripts/build.mjs. Do not edit by hand.
+ *
+ * The colour tokens as a Tailwind 4 theme, for a project that uses Tailwind:
+ *
+ *     @import 'tailwindcss';
+ *     @import 'ninja-design/theme.css';
+ *
+ * This gives the utilities bg-surface, text-muted, border-border and so on.
+ * Type, radius, spacing and shadow are Tailwind's own defaults and are not
+ * repeated here.
+ */
+
+@theme {
+	--color-bg: oklch(0.17 0.01 260);
+	--color-surface: oklch(0.22 0.012 260);
+	--color-border: oklch(0.32 0.012 260);
+	--color-text: oklch(0.93 0.005 260);
+	--color-muted: oklch(0.7 0.01 260);
+	--color-accent: oklch(0.79 0.12 302);
+	--color-win: oklch(0.72 0.13 240);
+	--color-loss: oklch(0.66 0.17 25);
+	--color-ok: oklch(0.76 0.15 150);
+	--color-warn: oklch(0.8 0.14 80);
+	--color-team-blue: oklch(0.7 0.12 245);
+	--color-team-red: oklch(0.66 0.16 20);
+}

@@ -1,0 +1,34 @@
+{
+	"name": "ninja-design",
+	"version": "0.1.0",
+	"description": "Design tokens and design rules shared by ninjagoldfinch.lol and Kage",
+	"license": "MIT",
+	"author": "Samuel Goldfinch <ninja@ninjagoldfinch.nz>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/NinjaGoldfinch/ninja-design.git"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"files": [
+		"tokens",
+		"assets",
+		"docs",
+		"preview",
+		"DESIGN.md"
+	],
+	"exports": {
+		"./tokens.css": "./tokens/tokens.css",
+		"./theme.css": "./tokens/theme.css",
+		"./base.css": "./tokens/base.css",
+		"./tokens.json": "./tokens/tokens.json",
+		"./mark.svg": "./assets/mark.svg",
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"check": "node scripts/build.mjs --check && node scripts/check-docs.mjs"
+	}
+}

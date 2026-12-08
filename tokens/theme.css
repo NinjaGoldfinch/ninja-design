@@ -1,28 +1,66 @@
 /*
- * ninja-design 0.1.0
+ * ninja-design 0.2.0
  * Generated from tokens/tokens.json by scripts/build.mjs. Do not edit by hand.
  *
- * The colour tokens as a Tailwind 4 theme, for a project that uses Tailwind:
+ * What the site declares in its own theme, for a project that uses Tailwind 4:
  *
  *     @import 'tailwindcss';
  *     @import 'ninja-design/theme.css';
  *
- * This gives the utilities bg-surface, text-muted, border-border and so on.
- * Type, radius, spacing and shadow are Tailwind's own defaults and are not
- * repeated here.
+ * This gives the utilities bg-surface, text-text-2, border-border-strong,
+ * rounded-md, text-13, font-mono and so on. The sizes, weights, spacing and
+ * shadows that are Tailwind's own defaults are not repeated here.
+ *
+ * The fonts are named, not loaded: the project loads IBM Plex Sans and IBM
+ * Plex Mono at weights 400 and 500.
  */
 
 @theme {
+	/* Colour */
 	--color-bg: oklch(0.17 0.01 260);
-	--color-surface: oklch(0.22 0.012 260);
-	--color-border: oklch(0.32 0.012 260);
+	--color-surface: oklch(0.2 0.011 260);
+	--color-raised: oklch(0.24 0.012 260);
+	--color-border: color-mix(in oklab, var(--color-text) 9%, transparent);
+	--color-border-strong: color-mix(in oklab, var(--color-text) 14%, transparent);
 	--color-text: oklch(0.93 0.005 260);
-	--color-muted: oklch(0.7 0.01 260);
+	--color-text-2: oklch(0.78 0.01 260);
+	--color-muted: oklch(0.66 0.012 260);
 	--color-accent: oklch(0.79 0.12 302);
-	--color-win: oklch(0.72 0.13 240);
-	--color-loss: oklch(0.66 0.17 25);
+	--color-accent-hover: oklch(0.83 0.11 302);
+	--color-accent-ink: oklch(0.2 0.04 302);
+	--color-win: oklch(0.74 0.1 218);
+	--color-loss: oklch(0.67 0.15 22);
 	--color-ok: oklch(0.76 0.15 150);
 	--color-warn: oklch(0.8 0.14 80);
 	--color-team-blue: oklch(0.7 0.12 245);
 	--color-team-red: oklch(0.66 0.16 20);
+
+	/* Type */
+	--font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--text-13: 13px;
+	--text-13--line-height: 20px;
+	--text-15: 15px;
+	--text-15--line-height: 20px;
+	--text-32: 32px;
+	--text-32--line-height: 40px;
+	--text-44: 44px;
+	--text-44--line-height: 48px;
+	--text-44--letter-spacing: -0.02em;
+
+	/* Shape and space */
+	--radius-sm: 6px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+
+	/* Motion */
+	--default-transition-duration: 150ms;
+	--default-transition-timing-function: var(--ease);
+}
+
+/* On :root and outside the theme, as the site has it. */
+@layer base {
+	:root {
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	}
 }

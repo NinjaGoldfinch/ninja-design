@@ -18,34 +18,43 @@ them.
 | [`docs/decisions/`](docs/decisions/README.md) | One short record for each choice that was argued about |
 | [`tokens/tokens.json`](tokens/tokens.json) | The one source of the values |
 | [`tokens/tokens.css`](tokens/tokens.css) | The tokens as plain custom properties. Generated |
-| [`tokens/theme.css`](tokens/theme.css) | The colour tokens as a Tailwind 4 theme. Generated |
+| [`tokens/theme.css`](tokens/theme.css) | What the site declares in its theme, as a Tailwind 4 theme. Generated |
 | [`tokens/base.css`](tokens/base.css) | The few base rules every page starts from |
 | [`assets/mark.svg`](assets/mark.svg) | The mark |
 | [`preview/index.html`](preview/index.html) | Every token and pattern on one page. Open the file in a browser |
 
 ## State
 
-Version 0.1.0 is the site's design as it stood on 2026-12-05, at commit
-`4f1cfb0` of `ninjagoldfinch-lol`. Nothing was added to it and nothing was
-taken from the old recorder.
+Version 0.2.0 is the site's design as it stood on 2026-12-08, at commit
+`ed07ee0` of `ninjagoldfinch-lol`: the site after its redesign of 2026-12-05
+([0005](docs/decisions/0005-re-baseline-on-the-redesigned-site.md)). Nothing
+was added to it and nothing was taken from the old recorder.
 
-- **In it:** the site's twelve colours, the Tailwind defaults the site relies
-  on for type, shape, spacing and shadow, its base rules, its patterns written
-  down, and its mark.
-- **Not in it:** components, an icon set, a light theme, motion, and anything a
-  desktop window needs that a web page does not. `DESIGN.md` lists these under
-  "Not decided".
-- **Nothing uses it yet.** The site still carries its own copy of the colours
-  in `src/app.css`.
+- **In it:** the site's seventeen colours, its two font families, its type
+  scale, its radii and its transition defaults; the Tailwind defaults it
+  relies on for the rest; its base rules, including the focus ring; its
+  patterns written down; and its mark.
+- **Not in it:** the font files, the icons, components, the site's shared
+  utility classes, a light theme, and anything a desktop window needs that a
+  web page does not. `DESIGN.md` lists these under "Not decided".
+- **Version 0.1.0** was the site at commit `4f1cfb0` (2026-12-02), before the
+  redesign. It was never tagged.
+- **The site does not use it yet.** It still carries its own copy of the
+  tokens in `src/app.css`.
 
 ## Use it
 
 Pin a tag, so a change here reaches a project only when that project asks for
-it. Until `v0.1.0` is tagged, pin a commit.
+it. Until `v0.2.0` is tagged, pin a commit.
 
 ```sh
-pnpm add -D github:NinjaGoldfinch/ninja-design#v0.1.0
+pnpm add -D github:NinjaGoldfinch/ninja-design#v0.2.0
 ```
+
+The package names IBM Plex Sans and IBM Plex Mono and does not ship them. Load
+both at weights 400 and 500; the site does it with `@fontsource/ibm-plex-sans`
+and `@fontsource/ibm-plex-mono`. Icons are [lucide](https://lucide.dev), which
+a project also installs itself.
 
 ### In a project that uses Tailwind 4
 
@@ -55,9 +64,10 @@ pnpm add -D github:NinjaGoldfinch/ninja-design#v0.1.0
 @import 'ninja-design/base.css' layer(base);
 ```
 
-This gives the utilities `bg-surface`, `text-muted`, `border-border`,
-`text-win` and the rest. For the site, these three lines replace the `@theme`
-block and the base layer in `src/app.css`.
+This gives the utilities `bg-surface`, `text-text-2`, `border-border-strong`,
+`rounded-md`, `text-13`, `font-mono` and the rest. For the site, these three
+lines replace the `@theme` block and the base layer in `src/app.css`; its
+`@utility` blocks stay where they are.
 
 ### In a project that uses plain CSS
 
@@ -68,8 +78,8 @@ block and the base layer in `src/app.css`.
 .card {
 	background: var(--color-surface);
 	border: 1px solid var(--color-border);
-	border-radius: var(--radius-sm);
-	padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+	border-radius: var(--radius-lg);
+	padding: calc(var(--spacing) * 5);
 }
 ```
 
@@ -80,7 +90,8 @@ way.
 
 A window's background colour in a configuration file, for instance. Take the
 hex value from the sRGB column of [`docs/tokens.md`](docs/tokens.md), and note
-beside it which token it came from.
+beside it which token it came from. A line is a mix, so its hex depends on what
+is behind it; the same document gives it over each surface.
 
 ### Tell agents about it
 

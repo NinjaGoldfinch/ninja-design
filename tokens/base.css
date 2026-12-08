@@ -1,24 +1,44 @@
 /*
  * ninja-design: the base rules every page starts from. Written by hand.
  *
- * The first, second and last rules are the site's own base layer. The font
- * and the line height are what the site inherits from Tailwind's reset,
- * written out for a project that has no reset.
+ * These are the site's own base layer (`@layer base` in its `src/app.css`),
+ * with its Tailwind classes on `body` written out as plain declarations.
  *
  * Plain CSS:   @import 'ninja-design/tokens.css';
  *              @import 'ninja-design/base.css';
  * Tailwind 4:  @import 'ninja-design/base.css' layer(base);
+ *
+ * The fonts are named by `--font-sans` and `--font-mono` and are not loaded
+ * here. The project loads IBM Plex Sans and IBM Plex Mono, weights 400 and 500.
  */
 
 html {
 	color-scheme: dark;
 }
 
+/* The body is 14/20, the size most of the site is set in. */
 body {
 	background-color: var(--color-bg);
 	color: var(--color-text);
 	font-family: var(--font-sans);
-	line-height: 1.5;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* One focus ring for everything focusable, from the keyboard only. Its colour
+   is every element's outline colour, so a colour transition never fades it
+   in. */
+*,
+::before,
+::after {
+	outline-color: var(--color-accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
 }
 
 /* The page behind an open modal dialog stays put. */

@@ -9,6 +9,7 @@ reopened every time.
 | [0002](0002-dark-theme-only.md) | Dark theme only | Accepted |
 | [0003](0003-one-meaning-per-colour.md) | One meaning per colour | Accepted |
 | [0004](0004-one-package-generated-from-one-file.md) | One package, generated from one file | Proposed |
+| [0005](0005-re-baseline-on-the-redesigned-site.md) | Re-baseline on the redesigned site | Proposed |
 
 ## Rules
 

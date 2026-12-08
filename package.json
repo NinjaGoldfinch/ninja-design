@@ -1,6 +1,6 @@
 {
 	"name": "ninja-design",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Design tokens and design rules shared by ninjagoldfinch.lol and Kage",
 	"license": "MIT",
 	"author": "Samuel Goldfinch <ninja@ninjagoldfinch.nz>",

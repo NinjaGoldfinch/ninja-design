@@ -10,223 +10,550 @@
 		<link rel="stylesheet" href="preview.css" />
 	</head>
 	<body>
+		<!-- The six lucide icons the site uses (lucide.dev, ISC licence), drawn
+		     at 16px with a 1.5 stroke by the `icon` class. -->
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+			<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+			<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+			<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+			<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+			<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+		</svg>
+
+		<!-- The header pattern: the logo mark, the wordmark, nav links, and a
+		     search with no button. -->
 		<header class="site-header">
-			<div>
-				<a class="site-name" href="#top">ninja-design</a>
-				<span class="text-sm muted" id="version"></span>
+			<div class="wrap">
+				<a class="wordmark" href="#top">
+					<span class="logo-mark" aria-hidden="true"></span>
+					<span>ninja-design<span> preview</span></span>
+				</a>
+				<nav class="site-nav" aria-label="Sections">
+					<a href="#s-colour" aria-current="page">Tokens</a>
+					<a href="#s-controls">Patterns</a>
+				</nav>
+				<form class="site-search" role="search" onsubmit="return false">
+					<label class="search">
+						<span class="visually-hidden">Riot ID or champion</span>
+						<svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+						<input class="control" placeholder="Game name #TAG or champion" />
+					</label>
+				</form>
 			</div>
 		</header>
 
-		<main class="page" id="top">
-			<h1 class="heading-page">Every token and pattern on one page</h1>
-			<p class="muted" style="margin-top: calc(var(--spacing) * 2)">
-				Plain CSS, using only the tokens. The rules are in DESIGN.md. The examples are made
-				up.
+		<main class="wrap page" id="top">
+			<div class="between">
+				<div>
+					<h1 class="heading-page">Every token and pattern</h1>
+					<p class="text-2 mt-1">Plain CSS, using the tokens. The rules are in DESIGN.md. The examples are made up.</p>
+				</div>
+				<p class="mono text-xs muted" id="version"></p>
+			</div>
+			<p class="note mt-3" id="font-note" hidden>
+				IBM Plex Sans is not installed here, so this page is in the fallback font. The package
+				names the fonts and does not ship them.
 			</p>
 
 			<section class="specimen" aria-labelledby="s-colour">
 				<h2 class="heading-section" id="s-colour">Colour</h2>
+				<p class="note">Each is shown over the page colour. A line is a mix, so its hex is the line as drawn there.</p>
 				<div class="grid" id="swatches"></div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-lavender">
+				<h2 class="heading-section" id="s-lavender">Where lavender is allowed</h2>
+				<p class="note">The primary action, the logo mark, the focus ring, the line at 50%, and League points. Nowhere else.</p>
+				<div class="line line-wide">
+					<button class="btn btn-primary" type="button">Search</button>
+					<span class="wordmark"><span class="logo-mark" aria-hidden="true"></span><span>ninjagoldfinch<span>.lol</span></span></span>
+					<button class="btn raised-ring focus-shown" type="button">Focused</button>
+					<span class="win-rate"><span class="win-rate-track" aria-hidden="true"><span class="up" style="width: 32.5%"></span></span><b>52.6%</b></span>
+					<span class="mono medium accent tabular">63 LP</span>
+				</div>
 			</section>
 
 			<section class="specimen" aria-labelledby="s-type">
 				<h2 class="heading-section" id="s-type">Type</h2>
+				<p class="note">IBM Plex Sans and IBM Plex Mono, at 400 and 500. Nothing is heavier, and nothing is smaller than 12px.</p>
 				<div class="scale">
+					<div><code>--text-44</code><span class="heading-front">Look up any League player</span></div>
+					<div><code>--text-32</code><span class="heading-page">Page heading</span></div>
+					<div><code>--text-2xl</code><span class="text-2xl medium">Emerald IV</span></div>
+					<div><code>--text-xl, mono</code><span class="figure">3,264,777</span></div>
+					<div><code>--text-lg</code><span class="text-lg text-2">The lead under the front page's heading</span></div>
+					<div><code>--text-base</code><span class="heading-section">Section heading, in sentence case</span></div>
+					<div><code>--text-15</code><span class="text-15 medium tabular">9 / <span class="loss">3</span> / 11</span></div>
+					<div><code>--text-sm</code><span>The body: tables, rows and controls</span></div>
+					<div><code>--text-13</code><span class="label">Ranked Solo/Duo</span></div>
+					<div><code>--text-xs</code><span class="text-xs muted">Meta: 38:43 · 1 day ago</span></div>
+					<div><code>--text-xs, mono</code><span class="mono text-xs muted">All patches · min. 800 games</span></div>
+				</div>
+				<div class="line line-wide">
+					<span><span class="medium">Medium 500</span> <span class="text-2">Normal 400</span></span>
+					<span class="mono"><span class="medium">Mono 500</span> <span class="text-2">Mono 400</span></span>
+					<span>Player<span class="muted">#TAG</span></span>
+				</div>
+				<dl class="line line-wide">
 					<div>
-						<code>--text-4xl</code>
-						<span style="font-size: var(--text-4xl); line-height: var(--text-4xl--line-height)" class="strong">Front page heading</span>
+						<dt class="text-xs muted">Current patch</dt>
+						<dd class="figure mt-1">16.23</dd>
 					</div>
 					<div>
-						<code>--text-2xl</code>
-						<span class="heading-page">Page heading</span>
+						<dt class="text-xs muted">Ranked games analysed</dt>
+						<dd class="figure mt-1">3,264,777</dd>
 					</div>
-					<div>
-						<code>--text-lg</code>
-						<span class="heading-section">Section heading</span>
-					</div>
-					<div>
-						<code>--text-base</code>
-						<span>Prose, and the lead under a heading</span>
-					</div>
-					<div>
-						<code>--text-sm</code>
-						<span class="text-sm">Tables, rows and controls: the working size</span>
-					</div>
-					<div>
-						<code>--text-xs</code>
-						<span class="text-xs muted">Meta: 31 minutes · 2 days ago</span>
-					</div>
-					<div>
-						<code>label</code>
-						<span class="heading-label">Label heading</span>
-					</div>
+				</dl>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-shape">
+				<h2 class="heading-section" id="s-shape">Shape and space</h2>
+				<div class="line line-wide">
+					<div class="shape"><span class="r-4"></span><code>4px, not a token</code></div>
+					<div class="shape"><span class="r-sm"></span><code>--radius-sm</code></div>
+					<div class="shape"><span class="r-md"></span><code>--radius-md</code></div>
+					<div class="shape"><span class="r-lg"></span><code>--radius-lg</code></div>
+					<div class="shape"><span class="r-full"></span><code>--radius-full</code></div>
+				</div>
+				<div class="stack shape">
+					<div class="step"><span style="width: calc(var(--spacing) * 1)"></span><code>4px, a tight group of icons</code></div>
+					<div class="step"><span style="width: calc(var(--spacing) * 2)"></span><code>8px, between controls</code></div>
+					<div class="step"><span style="width: calc(var(--spacing) * 3)"></span><code>12px, an icon and its name</code></div>
+					<div class="step"><span style="width: calc(var(--spacing) * 4)"></span><code>16px, between cards</code></div>
+					<div class="step"><span style="width: calc(var(--spacing) * 5)"></span><code>20px, inside a card</code></div>
+					<div class="step"><span style="width: calc(var(--spacing) * 8)"></span><code>32px, the page's side padding</code></div>
+					<div class="step"><span style="width: calc(var(--spacing) * 12)"></span><code>48px, between sections</code></div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-motion">
+				<h2 class="heading-section" id="s-motion">Motion</h2>
+				<p class="note">A hover changes colour and background only, over 150ms on <span class="mono">--ease</span>. A button scales to 0.98 while pressed. Nothing else moves.</p>
+				<div class="line">
+					<button class="btn btn-primary" type="button">Hover or press</button>
+					<button class="btn raised-ring" type="button">Hover or press</button>
+					<a class="chip" style="padding: var(--spacing) calc(var(--spacing) * 3)" href="#s-motion">A chip</a>
+					<a class="link" href="#s-motion">A link</a>
 				</div>
 			</section>
 
 			<section class="specimen" aria-labelledby="s-controls">
 				<h2 class="heading-section" id="s-controls">Buttons and fields</h2>
 				<div class="line">
-					<button class="button" type="button">Search</button>
-					<button class="button-secondary" type="button">Apply</button>
-					<button class="button-icon" type="button" aria-label="Show more">
-						<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-							<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</button>
-					<a class="link" href="#top">An action link</a>
-					<a class="link-quiet text-sm" href="#top">A quiet link</a>
+					<button class="btn btn-primary" type="button">Search</button>
+					<button class="btn raised-ring" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw" /></svg>Refresh</button>
+					<button class="btn raised-ring" type="button" disabled>Disabled</button>
+					<button class="btn btn-small raised-ring" type="button">Apply</button>
+					<button class="btn btn-ghost" type="button">Ghost</button>
+					<button class="ghost-small" type="button">Details</button>
 				</div>
 				<div class="line">
-					<label>
-						<span class="visually-hidden">Name</span>
-						<input class="input" placeholder="Game name #TAG" />
+					<label class="search" style="flex: 0 1 360px">
+						<span class="visually-hidden">Search</span>
+						<svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+						<input class="control" placeholder="Game name #TAG or champion" />
 					</label>
 					<label>
 						<span class="visually-hidden">Queue</span>
-						<select class="select">
-							<option>All queues</option>
-							<option>Ranked Solo/Duo</option>
-						</select>
+						<span class="select">
+							<select class="control">
+								<option>All queues</option>
+								<option>Ranked Solo/Duo</option>
+							</select>
+							<svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+						</span>
 					</label>
-				</div>
-				<div class="line">
 					<label>
-						<span class="visually-hidden">Name, large</span>
-						<input class="input input-large" placeholder="The large pair, on the page" />
+						<span class="visually-hidden">Tier</span>
+						<span class="select">
+							<select class="control focus-shown">
+								<option>All tiers</option>
+								<option>Emerald and above</option>
+							</select>
+							<svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+						</span>
 					</label>
-					<button class="button button-large" type="button">Search</button>
+					<span class="note">The second select shows the focus ring.</span>
 				</div>
+				<div class="line narrow">
+					<label class="search search-large">
+						<span class="visually-hidden">Search, large</span>
+						<svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+						<input class="control" placeholder="Game name #TAG or champion" />
+					</label>
+					<button class="btn btn-primary btn-large" type="button">Search</button>
+				</div>
+				<p class="muted">
+					Try <a class="link-inline" href="#s-controls">Ahri</a>, <a class="link-inline" href="#s-controls">Jinx</a> or
+					<a class="link-inline" href="#s-controls">Player#TAG</a>
+				</p>
 			</section>
 
 			<section class="specimen" aria-labelledby="s-views">
 				<h2 class="heading-section" id="s-views">Choosing between views</h2>
-				<nav aria-label="Segments">
-					<ul class="segments">
-						<li><a href="#s-views" aria-current="page">All roles</a></li>
-						<li><a href="#s-views">Top</a></li>
-						<li><a href="#s-views">Jungle</a></li>
-						<li><a href="#s-views">Middle</a></li>
-					</ul>
+				<div class="line">
+					<nav aria-label="Patch">
+						<ul class="segmented">
+							<li><a href="#s-views" aria-current="page">All patches</a></li>
+							<li><a href="#s-views">16.23</a></li>
+							<li><a href="#s-views">16.22</a></li>
+						</ul>
+					</nav>
+					<nav aria-label="Role">
+						<ul class="segmented">
+							<li><a href="#s-views">All roles</a></li>
+							<li><a href="#s-views" aria-current="page"><span class="position" aria-hidden="true"></span>Top</a></li>
+							<li><a href="#s-views"><span class="position" aria-hidden="true"></span>Jungle</a></li>
+							<li><a href="#s-views"><span class="position" aria-hidden="true"></span>Middle</a></li>
+						</ul>
+					</nav>
+				</div>
+				<p class="note">The squares stand in for League's position icons, which the site keeps grey.</p>
+				<nav class="chips" aria-label="Builds">
+					<a href="#s-views" aria-current="page"><span class="icon-box r-4 s-20"></span><span class="medium tabular">54.1%</span><span class="text-xs muted">1,204 games</span></a>
+					<a href="#s-views"><span class="icon-box r-4 s-20"></span><span class="medium tabular">51.8%</span><span class="text-xs muted">980 games</span></a>
 				</nav>
-				<nav class="tabs" aria-label="Tabs">
+				<nav class="tabs" aria-label="Match views">
 					<a href="#s-views" aria-current="page">Scoreboard</a>
 					<a href="#s-views">Timeline</a>
 				</nav>
 			</section>
 
 			<section class="specimen" aria-labelledby="s-marks">
-				<h2 class="heading-section" id="s-marks">Small marks</h2>
-				<div class="line">
-					<span class="pill pill-accent">Patch 16.23</span>
-					<span class="pill">1,204,551 ranked games analysed</span>
+				<h2 class="heading-section" id="s-marks">Small marks and icons</h2>
+				<div class="line line-wide">
 					<span class="tag">Low sample</span>
+					<span class="icon-box r-md s-56">
+						<span class="badge-lane"><span class="position" style="opacity: 1" aria-hidden="true"></span></span>
+						<span class="badge-level">16</span>
+					</span>
+					<span class="icon-box r-sm s-36"><span class="badge-count">13</span></span>
+					<span class="line">
+						<span class="icon-box r-sm s-28"></span>
+						<span class="icon-box r-4 s-28"></span>
+						<span class="icon-box r-full s-28"></span>
+						<span class="icon-box r-4 s-34 slot-empty"></span>
+						<span class="icon-box r-lg s-72" style="box-shadow: 0 0 0 1px var(--color-border-strong)"></span>
+					</span>
 				</div>
-				<div class="line text-sm">
-					<span class="dot dot-critical"></span>Critical
-					<span class="dot dot-warning"></span>Warning
-					<span class="dot dot-information"></span>Information
-					<span class="dot dot-maintenance"></span>Maintenance
-					<span class="halo"><span></span></span>All systems running
+				<p class="note">A champion at 6px, an item at 4px, a keystone, an empty slot, and the profile icon at 12px with its ring.</p>
+				<div class="line line-wide">
+					<span class="line"><span class="dot dot-critical"></span>Critical</span>
+					<span class="line"><span class="dot dot-warning"></span>Warning, or a maintenance under way</span>
+					<span class="line"><span class="dot dot-information"></span>Information</span>
+					<span class="line"><span class="dot dot-scheduled"></span>Scheduled maintenance</span>
+				</div>
+				<div class="line line-wide text-2">
+					<span class="line"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>search</span>
+					<span class="line"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>chevron-down</span>
+					<span class="line"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>arrow-down</span>
+					<span class="line"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>arrow-right</span>
+					<span class="line"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>arrow-up-right</span>
+					<span class="line"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw" /></svg>refresh-cw</span>
 				</div>
 			</section>
 
-			<section class="specimen" aria-labelledby="s-containers">
-				<h2 class="heading-section" id="s-containers">Cards and rows</h2>
-				<div class="grid">
-					<div class="card">
-						<p class="heading-label" style="font-weight: var(--font-weight-normal)">Ranked Solo/Duo</p>
-						<p class="heading-section" style="margin-top: var(--spacing)">
-							Emerald II <span class="text-sm muted" style="font-weight: var(--font-weight-normal)">41 LP</span>
-						</p>
-						<p class="text-sm muted">88W 79L · <span style="color: var(--color-text)">53%</span></p>
+			<section class="specimen" aria-labelledby="s-board">
+				<h2 class="heading-section" id="s-board">A board, with the win-rate bar</h2>
+				<div class="card">
+					<div class="between" style="align-items: baseline; padding: calc(var(--spacing) * 5) calc(var(--spacing) * 5) calc(var(--spacing) * 4)">
+						<h3 class="heading-section">Highest win rate in Ranked Solo</h3>
+						<span class="mono text-xs muted">All patches · min. 800 games</span>
 					</div>
-					<div class="card card-large">
-						<h3 class="heading-label">Server status</h3>
-						<p class="line text-sm" style="margin-top: calc(var(--spacing) * 3); font-weight: var(--font-weight-medium)">
-							<span class="dot dot-warning"></span>One open incident
-						</p>
-						<p class="text-xs muted" style="margin-top: calc(var(--spacing) * 3)">Checked 2 minutes ago</p>
-					</div>
-				</div>
-				<article class="row row-win">
-					<div class="text-sm">
-						<p class="strong win">Victory</p>
-						<p class="muted">Ranked Solo/Duo</p>
-						<p class="text-xs muted">31:07 · 2 days ago</p>
-					</div>
-					<span class="icon-placeholder"><span class="count">16</span></span>
-					<div class="text-sm">
-						<p class="strong">9 / <span class="loss">3</span> / 11</p>
-						<p class="muted">6.67 KDA</p>
-						<p class="text-xs muted">214 CS (6.9/min)</p>
-					</div>
-					<div class="push"><a class="link-quiet text-sm" href="#top">Details</a></div>
-				</article>
-				<article class="row row-loss">
-					<div class="text-sm">
-						<p class="strong loss">Defeat</p>
-						<p class="muted">Ranked Flex</p>
-						<p class="text-xs muted">24:40 · 3 days ago</p>
-					</div>
-					<span class="icon-placeholder"><span class="count">13</span></span>
-					<div class="text-sm">
-						<p class="strong">2 / <span class="loss">7</span> / 5</p>
-						<p class="muted">1.00 KDA</p>
-						<p class="text-xs muted">160 CS (6.5/min)</p>
-					</div>
-					<div class="push"><a class="link-quiet text-sm" href="#top">Details</a></div>
-				</article>
-			</section>
-
-			<section class="specimen" aria-labelledby="s-table">
-				<h2 class="heading-section" id="s-table">Table</h2>
-				<div class="card card-flush">
-					<h3 class="card-header">Blue team <span class="win text-sm">Victory</span></h3>
 					<div class="table-box">
 						<table class="table">
 							<thead>
 								<tr>
-									<th scope="col">Player</th>
-									<th scope="col">KDA</th>
-									<th scope="col">Damage</th>
-									<th scope="col" class="numeric">Gold</th>
-									<th scope="col" class="numeric">CS</th>
+									<th scope="col" class="left">#</th>
+									<th scope="col" class="left">Champion</th>
+									<th scope="col" aria-sort="descending"><span>Win rate vs 50%<svg class="icon icon-12" aria-hidden="true"><use href="#i-arrow-down" /></svg></span></th>
+									<th scope="col">Pick rate</th>
+									<th scope="col">Ban rate</th>
+									<th scope="col">Games</th>
 								</tr>
 							</thead>
 							<tbody>
 								<tr>
-									<td>Example One</td>
-									<td>4 / 2 / 9</td>
-									<td>
-										<span class="numeric">18,204</span>
-										<div class="bar" aria-hidden="true"><span style="width: 62%"></span></div>
-									</td>
-									<td class="numeric">11,870</td>
-									<td class="numeric">201</td>
-								</tr>
-								<tr aria-current="true">
-									<td class="strong">Example Two</td>
-									<td>9 / 3 / 11</td>
-									<td>
-										<span class="numeric">29,361</span>
-										<div class="bar" aria-hidden="true"><span style="width: 100%"></span></div>
-									</td>
-									<td class="numeric">14,032</td>
-									<td class="numeric">214</td>
+									<td class="rank">1</td>
+									<td class="left"><span class="champion"><span class="icon-box r-sm s-28"></span><a class="link-name" href="#s-board">Example One</a></span></td>
+									<td><span class="win-rate"><span class="win-rate-track" aria-hidden="true"><span class="up" style="width: 50%"></span></span><b>54.8%</b></span></td>
+									<td>3.1%</td>
+									<td>0.9%</td>
+									<td>12,480</td>
 								</tr>
 								<tr>
-									<td>Example Three</td>
-									<td>1 / 5 / 14</td>
-									<td>
-										<span class="numeric">7,950</span>
-										<div class="bar" aria-hidden="true"><span style="width: 27%"></span></div>
-									</td>
-									<td class="numeric">8,415</td>
-									<td class="numeric">38</td>
+									<td class="rank">2</td>
+									<td class="left"><span class="champion"><span class="icon-box r-sm s-28"></span><a class="link-name" href="#s-board">Example Two</a></span></td>
+									<td><span class="win-rate"><span class="win-rate-track" aria-hidden="true"><span class="up" style="width: 32.5%"></span></span><b>52.6%</b></span></td>
+									<td>8.4%</td>
+									<td>12.0%</td>
+									<td>41,902</td>
+								</tr>
+								<tr>
+									<td class="rank">3</td>
+									<td class="left"><span class="champion"><span class="icon-box r-sm s-28"></span><a class="link-name" href="#s-board">Example Three</a></span></td>
+									<td><span class="win-rate"><span class="win-rate-track" aria-hidden="true"><span class="up" style="width: 0%"></span></span><b>50.0%</b></span></td>
+									<td>5.0%</td>
+									<td>2.2%</td>
+									<td>20,117</td>
+								</tr>
+								<tr>
+									<td class="rank">4</td>
+									<td class="left"><span class="champion"><span class="icon-box r-sm s-28"></span><a class="link-name" href="#s-board">Example Four</a></span></td>
+									<td><span class="win-rate"><span class="win-rate-track" aria-hidden="true"><span class="down" style="width: 22.5%"></span></span><b>48.2%</b></span></td>
+									<td>1.7%</td>
+									<td>0.3%</td>
+									<td>6,655 <span class="tag">Low sample</span></td>
+								</tr>
+							</tbody>
+							<tfoot aria-hidden="true">
+								<tr>
+									<td colspan="2"></td>
+									<td><span class="win-rate-scale"><span>46</span><span>50</span><span>54</span></span></td>
+									<td colspan="3"></td>
+								</tr>
+							</tfoot>
+						</table>
+					</div>
+					<div class="card-footer">
+						<span class="caption"><span class="caption-key" aria-hidden="true"></span>Bars run from 46% to 54% win rate, the lavender line marks 50%</span>
+						<a class="link" href="#s-board">All champions<svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-status">
+				<h2 class="heading-section" id="s-status">Status card</h2>
+				<div class="grid-2">
+					<div class="card card-pad">
+						<div class="line" style="justify-content: space-between">
+							<h3 class="heading-section">Server status</h3>
+							<span class="select">
+								<select class="control" aria-label="Region">
+									<option>Oceania</option>
+								</select>
+								<svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+							</span>
+						</div>
+						<p class="line mt-4"><span class="dot dot-warning"></span><span class="text-2">1 maintenance in progress · 1 scheduled maintenance</span></p>
+						<ul class="stack mt-3">
+							<li class="block">
+								<span class="line"><span class="dot dot-warning"></span><span class="text-15 medium">An example maintenance</span></span>
+								<span class="text-xs muted mt-1" style="display: block">Maintenance · in progress · updated 3 hours ago</span>
+								<span class="text-2 clamp-3 mt-2">The newest update, in the secondary text colour, clamped to three lines.</span>
+							</li>
+							<li class="block">
+								<span class="line"><span class="dot dot-scheduled"></span><span class="text-15 medium">An example scheduled maintenance</span></span>
+								<span class="text-xs muted mt-1" style="display: block">Maintenance · scheduled · created 1 day ago</span>
+							</li>
+						</ul>
+						<div class="status-footer">
+							<span>Riot status feed for a region with a long name, checked 3 minutes ago</span>
+							<a class="link" href="#s-status">Status page<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+						</div>
+					</div>
+					<div class="card card-pad">
+						<div class="line" style="justify-content: space-between">
+							<h3 class="heading-section">Server status</h3>
+							<span class="select">
+								<select class="control" aria-label="Region">
+									<option>Oceania</option>
+								</select>
+								<svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+							</span>
+						</div>
+						<div class="center" style="padding-block: calc(var(--spacing) * 6)">
+							<span class="halo" aria-hidden="true"><span></span></span>
+							<p class="medium mt-3">All services running</p>
+							<p class="text-xs muted mt-1">No open incidents or maintenance on Oceania.</p>
+						</div>
+						<div class="status-footer">
+							<span>Riot status feed for Oceania, checked 3 minutes ago</span>
+							<a class="link" href="#s-status">Status page<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-profile">
+				<h2 class="heading-section" id="s-profile">Rank block and match rows</h2>
+				<div class="grid-2 grid-profile">
+					<div class="stack">
+						<div class="card card-pad" style="overflow: hidden">
+							<p class="label">Ranked Solo/Duo</p>
+							<div class="line mt-2">
+								<span class="emblem" aria-hidden="true">emblem</span>
+								<div>
+									<p class="text-2xl medium">Emerald IV</p>
+									<p class="mono medium accent tabular">63 LP</p>
+								</div>
+							</div>
+							<div class="mt-4">
+								<div class="lp-bar" role="meter" aria-label="League points in this division" aria-valuemin="0" aria-valuemax="100" aria-valuenow="63">
+									<div style="width: 63%"></div>
+								</div>
+								<p class="mono text-xs muted tabular mt-2" style="display: flex; justify-content: space-between"><span>0</span><span>37 LP to Emerald III</span></p>
+							</div>
+							<p class="record"><span>568W 564L</span><span>50% win rate</span></p>
+							<p class="text-xs muted mt-4">Last 10 games, newest first</p>
+							<ol class="strip mt-2">
+								<li class="won" title="Victory"></li>
+								<li class="won" title="Victory"></li>
+								<li class="lost" title="Defeat"></li>
+								<li class="won" title="Victory"></li>
+								<li class="remade" title="Remake"></li>
+								<li class="lost" title="Defeat"></li>
+								<li class="lost" title="Defeat"></li>
+								<li class="won" title="Victory"></li>
+								<li class="won" title="Victory"></li>
+								<li class="lost" title="Defeat"></li>
+							</ol>
+						</div>
+						<p class="note">The dashed circle is where the site draws the tier's emblem at 88px. The emblems are Riot's art and are not in this package.</p>
+					</div>
+					<div class="stack">
+						<article class="card match match-win">
+							<div class="match-result">
+								<p class="medium win">Victory</p>
+								<p class="text-2">Ranked Solo</p>
+								<p class="text-xs muted tabular">38:43 · 1 day ago</p>
+							</div>
+							<span class="icon-box r-md s-56">
+								<span class="badge-lane"><span class="position" style="opacity: 1" aria-hidden="true"></span></span>
+								<span class="badge-level">16</span>
+							</span>
+							<div class="match-loadout">
+								<span class="icon-box r-4 s-28"></span><span class="icon-box r-full s-28"></span>
+								<span class="icon-box r-4 s-28"></span><span class="icon-box r-full s-20" style="margin: var(--spacing)"></span>
+							</div>
+							<div class="match-score">
+								<p class="text-15 medium tabular">9 / <span class="loss">3</span> / 11</p>
+								<p class="text-xs text-2 tabular">6.67 KDA</p>
+								<p class="text-xs muted tabular">214 CS (5.5/min)</p>
+							</div>
+							<div class="match-end">
+								<ul class="items" aria-label="Items">
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 trinket"></li>
+								</ul>
+								<div>
+									<a class="ghost-small" href="#s-profile">Details</a>
+									<button class="ghost-small" type="button" aria-label="Show the teams"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></button>
+								</div>
+							</div>
+						</article>
+						<article class="card match match-loss">
+							<div class="match-result">
+								<p class="medium loss">Defeat</p>
+								<p class="text-2">Ranked Flex</p>
+								<p class="text-xs muted tabular">24:40 · 3 days ago</p>
+							</div>
+							<span class="icon-box r-md s-56">
+								<span class="badge-lane"><span class="position" style="opacity: 1" aria-hidden="true"></span></span>
+								<span class="badge-level">13</span>
+							</span>
+							<div class="match-loadout">
+								<span class="icon-box r-4 s-28"></span><span class="icon-box r-full s-28"></span>
+								<span class="icon-box r-4 s-28"></span><span class="icon-box r-full s-20" style="margin: var(--spacing)"></span>
+							</div>
+							<div class="match-score">
+								<p class="text-15 medium tabular">2 / <span class="loss">7</span> / 5</p>
+								<p class="text-xs text-2 tabular">1.00 KDA</p>
+								<p class="text-xs muted tabular">160 CS (6.5/min)</p>
+							</div>
+							<div class="match-end">
+								<ul class="items" aria-label="Items">
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 trinket"></li>
+								</ul>
+								<div>
+									<a class="ghost-small" href="#s-profile">Details</a>
+									<button class="ghost-small" type="button" aria-label="Show the teams"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></button>
+								</div>
+							</div>
+						</article>
+						<article class="card match">
+							<div class="match-result">
+								<p class="medium text-2">Remake</p>
+								<p class="text-2">Ranked Solo</p>
+								<p class="text-xs muted tabular">3:12 · 4 days ago</p>
+							</div>
+							<span class="icon-box r-md s-56"><span class="badge-level">1</span></span>
+							<div class="match-loadout">
+								<span class="icon-box r-4 s-28"></span><span class="icon-box r-full s-28"></span>
+								<span class="icon-box r-4 s-28"></span><span class="icon-box r-full s-20" style="margin: var(--spacing)"></span>
+							</div>
+							<div class="match-score">
+								<p class="text-15 medium tabular">0 / <span class="loss">0</span> / 0</p>
+								<p class="text-xs text-2 tabular">0.00 KDA</p>
+								<p class="text-xs muted tabular">12 CS (3.8/min)</p>
+							</div>
+							<div class="match-end">
+								<ul class="items" aria-label="Items">
+									<li class="icon-box r-4 s-34"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 slot-empty"></li>
+									<li class="icon-box r-4 s-34 trinket"></li>
+								</ul>
+								<div>
+									<a class="ghost-small" href="#s-profile">Details</a>
+									<button class="ghost-small" type="button" aria-label="Show the teams"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></button>
+								</div>
+							</div>
+						</article>
+						<div class="between" style="align-items: center">
+							<span class="text-xs muted">Page 1</span>
+							<a class="btn raised-ring" href="#s-profile">Older</a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-cards">
+				<h2 class="heading-section" id="s-cards">Cards</h2>
+				<div class="grid">
+					<div class="card card-pad">
+						<p class="label">A card</p>
+						<p class="mt-2">Twenty pixels of padding, a hairline and 12px corners.</p>
+						<div class="block mt-3">A block inside a card.</div>
+					</div>
+					<div class="card">
+						<h3 class="card-header">A card with a header <span class="muted" style="font-weight: var(--font-weight-normal)">· Blue team</span></h3>
+						<table class="table">
+							<tbody>
+								<tr>
+									<td class="left">Example One</td>
+									<td>18,204<div class="bar" aria-hidden="true" style="margin-left: auto"><span style="width: 62%"></span></div></td>
+								</tr>
+								<tr aria-current="true">
+									<td class="left" style="color: var(--color-text)">Example Two</td>
+									<td>29,361<div class="bar" aria-hidden="true" style="margin-left: auto"><span style="width: 100%"></span></div></td>
 								</tr>
 							</tbody>
 						</table>
+						<p class="note" style="padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4)">The second row is the viewer's own.</p>
 					</div>
+					<a class="card card-link" href="#s-cards" style="align-self: start">
+						<span class="icon-box r-full s-36"></span>
+						<span>
+							<span class="medium" style="display: block">Player<span class="muted">#TAG</span></span>
+							<span class="text-xs muted" style="display: block">A card that is a link</span>
+						</span>
+					</a>
 				</div>
 			</section>
 
@@ -234,14 +561,27 @@
 				<h2 class="heading-section" id="s-floating">Things that float</h2>
 				<div class="line">
 					<span class="tooltip"><span class="muted">14:00</span> · Blue ahead by 1,250</span>
-					<span class="text-sm muted">A tooltip: the only shadow on an ordinary page.</span>
+					<span class="muted">A tooltip: the only shadow on an ordinary page.</span>
 				</div>
 				<div class="dialog-stage">
-					<div class="card dialog">
-						<h3 class="strong">A modal dialog</h3>
-						<p class="text-sm muted" style="margin-top: var(--spacing)">
-							Shown in place here. The backdrop is the page colour at 75%.
-						</p>
+					<div class="card card-pad dialog">
+						<h3 class="medium">A modal dialog</h3>
+						<p class="muted mt-1">Shown in place here. The backdrop is the page colour at 75%.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="specimen" aria-labelledby="s-footer">
+				<h2 class="heading-section" id="s-footer">The footer</h2>
+				<div class="frame">
+					<div class="site-footer">
+						<div class="wrap">
+							<nav aria-label="Example footer">
+								<a href="#s-footer">About</a>
+								<a href="https://kagerec.gg/">Kage</a>
+							</nav>
+							<p>The legal notice sits here on every page, in 13px muted text, at most 72 characters wide.</p>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -250,38 +590,64 @@
 				<h2 class="heading-section" id="s-mark">The mark</h2>
 				<div class="line">
 					<img class="mark" src="../assets/mark.svg" alt="The mark: a pale purple N on a purple square" />
-					<span class="text-sm muted">Its three colours are not tokens yet. See “Not decided” in DESIGN.md.</span>
+					<span class="muted">Its three colours are not tokens. See “Not decided” in DESIGN.md.</span>
 				</div>
 			</section>
 		</main>
+
+		<footer class="site-footer">
+			<div class="wrap">
+				<nav aria-label="Documents">
+					<a href="../DESIGN.md">DESIGN.md</a>
+					<a href="../docs/tokens.md">Token reference</a>
+				</nav>
+				<p>An illustration of the rules in DESIGN.md. Nothing on this page is part of the package's interface.</p>
+			</div>
+		</footer>
 
 		<script src="tokens.js"></script>
 		<script>
 			const data = window.NINJA_DESIGN;
 			document.getElementById('version').textContent =
 				`${data.version} · the site at ${data.baseline.commit.slice(0, 7)}, ${data.baseline.committed}`;
+
 			const grid = document.getElementById('swatches');
 			for (const colour of data.colours) {
 				const card = document.createElement('div');
 				card.className = 'card swatch';
 				const chip = document.createElement('span');
-				chip.style.background = `var(${colour.name})`;
+				chip.style.background = `linear-gradient(var(${colour.name}) 0 0), var(--color-bg)`;
 				const body = document.createElement('div');
 				const name = document.createElement('p');
-				name.className = 'text-sm strong';
+				name.className = 'medium';
 				name.textContent = colour.name.replace('--color-', '');
 				const value = document.createElement('p');
 				const code = document.createElement('code');
-				code.textContent = `${colour.value} · ${colour.hex} · ${colour.onBg}`;
+				code.textContent = `${colour.value} · ${colour.hex}${colour.line ? ' over bg' : ''} · ${colour.onBg}`;
 				value.append(code);
 				const use = document.createElement('p');
-				use.className = 'text-xs muted';
-				use.style.marginTop = 'var(--spacing)';
+				use.className = 'text-xs muted mt-1';
 				use.textContent = colour.use;
 				body.append(name, value, use);
 				card.append(chip, body);
 				grid.append(card);
 			}
+
+			// Says so when IBM Plex Sans is missing: the same text is then as wide
+			// in "IBM Plex Sans, monospace" as in monospace alone.
+			document.fonts.load("72px 'IBM Plex Sans'").then(() => {
+				const probe = document.createElement('span');
+				probe.textContent = 'mmmmmmmmmmlli';
+				probe.style.cssText =
+					'position:absolute;visibility:hidden;font-size:72px;white-space:nowrap';
+				document.body.append(probe);
+				probe.style.fontFamily = 'monospace';
+				const plain = probe.offsetWidth;
+				probe.style.fontFamily = "'IBM Plex Sans', monospace";
+				const withPlex = probe.offsetWidth;
+				probe.remove();
+				document.getElementById('font-note').hidden = withPlex !== plain;
+			});
 		</script>
 	</body>
 </html>

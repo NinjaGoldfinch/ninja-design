@@ -46,8 +46,13 @@ missing from the index. A change is not finished until it passes.
   `npm run build`.
 - The generated files are committed. Build and commit them in the same change
   as the edit to `tokens.json`.
-- A colour is written as `oklch(L C h)`. The hex values in `docs/tokens.md` are
-  derived from it and are never the source.
+- A colour is written as `oklch(L C h)`. A line is written as the site writes
+  it, `color-mix(in oklab, var(--color-text) N%, transparent)`
+  ([0005](docs/decisions/0005-re-baseline-on-the-redesigned-site.md)). The hex
+  values in `docs/tokens.md` are derived from these and are never the source.
+- A token's `origin` says where its value comes from: `site` (the site's
+  `@theme`), `site-root` (the site's `:root`) or `tailwind-default`. Only the
+  site's tokens go into `tokens/theme.css`.
 - Do not add a token, change a value or change what a token means without a
   decision record. Do not add a token because one component wants it.
 

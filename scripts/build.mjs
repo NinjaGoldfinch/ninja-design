@@ -19,9 +19,13 @@ const problems = [];
 
 // ---------------------------------------------------------------- validation
 
+const GROUP_ORIGINS = ['site', 'tailwind-default'];
+// `site-root`: the site declares it on `:root` in its base layer, not in `@theme`.
+const TOKEN_ORIGINS = [...GROUP_ORIGINS, 'site-root'];
+
 const seen = new Set();
 for (const group of source.groups) {
-	if (!['site', 'tailwind-default'].includes(group.origin)) {
+	if (!GROUP_ORIGINS.includes(group.origin)) {
 		problems.push(`group ${group.id}: origin must be "site" or "tailwind-default"`);
 	}
 	for (const token of group.tokens) {
@@ -31,8 +35,14 @@ for (const group of source.groups) {
 		if (seen.has(token.name)) problems.push(`${token.name}: declared twice`);
 		seen.add(token.name);
 		if (!token.value || !token.use) problems.push(`${token.name}: needs a value and a use`);
+		if (token.origin !== undefined && !TOKEN_ORIGINS.includes(token.origin)) {
+			problems.push(`${token.name}: origin must be one of ${TOKEN_ORIGINS.join(', ')}`);
+		}
 	}
 }
+
+/** Where a token comes from: its own origin, or its group's. */
+const originOf = (group, token) => token.origin ?? group.origin;
 
 // -------------------------------------------------------------------- colour
 
@@ -75,11 +85,39 @@ const contrast = (x, y) => {
 	return (hi + 0.05) / (lo + 0.05);
 };
 
+/**
+ * `color-mix(in oklab, var(--color-x) N%, transparent)`: the site's lines. It
+ * is the colour `x` at N% alpha, so what is seen depends on what is behind it.
+ */
+function parseMix(value) {
+	const m = /^color-mix\(in oklab, var\(--color-([a-z0-9-]+)\) ([\d.]+)%, transparent\)$/.exec(value);
+	return m ? { base: m[1], alpha: Number(m[2]) / 100 } : null;
+}
+
 const colours = source.groups.find((g) => g.id === 'colour').tokens.map((token) => {
 	const linear = oklchToLinear(token.value);
-	if (!linear) problems.push(`${token.name}: "${token.value}" is not oklch(L C h)`);
-	return { ...token, linear, short: token.name.replace('--color-', '') };
+	const mix = linear ? null : parseMix(token.value);
+	if (!linear && !mix) {
+		problems.push(
+			`${token.name}: "${token.value}" is neither oklch(L C h) nor color-mix(in oklab, var(--color-x) N%, transparent)`
+		);
+	}
+	return { ...token, linear, mix, short: token.name.replace('--color-', '') };
 });
+
+for (const c of colours) {
+	if (c.mix && !colours.some((other) => other.short === c.mix.base && other.linear)) {
+		problems.push(`${c.name}: mixes --color-${c.mix.base}, which is not an oklch() colour token`);
+	}
+}
+
+for (const pair of source.pairs) {
+	for (const short of [pair.text, pair.background]) {
+		if (!colours.some((c) => c.short === short && c.linear)) {
+			problems.push(`pairs: ${short} is not an oklch() colour token`);
+		}
+	}
+}
 
 if (problems.length > 0) {
 	console.error(problems.map((p) => `tokens.json: ${p}`).join('\n'));
@@ -88,6 +126,17 @@ if (problems.length > 0) {
 
 const linearOf = (short) => colours.find((c) => c.short === short).linear;
 const ratio = (n) => `${n.toFixed(2)}:1`;
+
+const decode = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+/** A mix drawn over a background, as a browser draws it: blended in encoded sRGB. */
+const over = (mix, background) => {
+	const top = linearOf(mix.base).map((c) => encode(clamp(c)));
+	const under = linearOf(background).map((c) => encode(clamp(c)));
+	return top.map((c, i) => decode(mix.alpha * c + (1 - mix.alpha) * under[i]));
+};
+
+/** The backgrounds a colour is measured on. */
+const GROUNDS = ['bg', 'surface', 'raised'];
 
 // ------------------------------------------------------------ generated files
 
@@ -116,22 +165,42 @@ ${source.groups.map((g) => `\t/* ${g.title} */\n${declarations(g.tokens)}`).join
 }
 `;
 
+/** A group's tokens that the site declares in the given place, under the group's title. */
+const declaredIn = (origin) =>
+	source.groups
+		.map((g) => ({ title: g.title, tokens: g.tokens.filter((t) => originOf(g, t) === origin) }))
+		.filter((g) => g.tokens.length > 0);
+
 const themeCss = `/*
 ${banner([
 	'',
-	'The colour tokens as a Tailwind 4 theme, for a project that uses Tailwind:',
+	"What the site declares in its own theme, for a project that uses Tailwind 4:",
 	'',
 	"    @import 'tailwindcss';",
 	"    @import 'ninja-design/theme.css';",
 	'',
-	'This gives the utilities bg-surface, text-muted, border-border and so on.',
-	'Type, radius, spacing and shadow are Tailwind\'s own defaults and are not',
-	'repeated here.'
+	'This gives the utilities bg-surface, text-text-2, border-border-strong,',
+	'rounded-md, text-13, font-mono and so on. The sizes, weights, spacing and',
+	"shadows that are Tailwind's own defaults are not repeated here.",
+	'',
+	'The fonts are named, not loaded: the project loads IBM Plex Sans and IBM',
+	'Plex Mono at weights 400 and 500.'
 ])}
  */
 
 @theme {
-${declarations(source.groups.find((g) => g.id === 'colour').tokens)}
+${declaredIn('site')
+	.map((g) => `\t/* ${g.title} */\n${declarations(g.tokens)}`)
+	.join('\n\n')}
+}
+
+/* On :root and outside the theme, as the site has it. */
+@layer base {
+	:root {
+${declaredIn('site-root')
+	.map((g) => declarations(g.tokens, '\t\t'))
+	.join('\n')}
+	}
 }
 `;
 
@@ -144,7 +213,7 @@ md.push(
 );
 md.push('');
 md.push(
-	`The colours are those of \`${b.file}\` in \`${b.repository}\` at commit \`${b.commit.slice(0, 7)}\` (${b.committed}), read on ${b.read}. The other groups are the defaults of Tailwind ${b.tailwind}, read from its \`theme.css\`.`
+	`The tokens marked "site" are those of \`${b.file}\` in \`${b.repository}\` at commit \`${b.commit.slice(0, 7)}\` (${b.committed}), read on ${b.read}. Those marked "Tailwind" are defaults of Tailwind ${b.tailwind}, the version the site locks, read from its \`theme.css\`.`
 );
 for (const group of source.groups) {
 	md.push('');
@@ -153,12 +222,12 @@ for (const group of source.groups) {
 	md.push(group.note);
 	md.push('');
 	if (group.id === 'colour') {
-		md.push('| Token | Value | sRGB | On `bg` | On `surface` | Use |');
-		md.push('|---|---|---|---|---|---|');
-		for (const c of colours) {
+		md.push(`| Token | Value | sRGB | ${GROUNDS.map((g) => `On \`${g}\``).join(' | ')} | Use |`);
+		md.push(`|---|---|---|${GROUNDS.map(() => '---').join('|')}|---|`);
+		for (const c of colours.filter((c) => c.linear)) {
 			const hex = toHex(c.linear) + (inGamut(c.linear) ? '' : ' (clipped)');
 			md.push(
-				`| \`${c.name}\` | \`${c.value}\` | \`${hex}\` | ${ratio(contrast(c.linear, linearOf('bg')))} | ${ratio(contrast(c.linear, linearOf('surface')))} | ${c.use} |`
+				`| \`${c.name}\` | \`${c.value}\` | \`${hex}\` | ${GROUNDS.map((g) => ratio(contrast(c.linear, linearOf(g)))).join(' | ')} | ${c.use} |`
 			);
 		}
 		md.push('');
@@ -167,20 +236,41 @@ for (const group of source.groups) {
 		);
 		md.push('');
 		md.push(
-			'The two contrast columns are WCAG 2 ratios of the token as text on that background, computed by the build. A ratio of 1.00:1 is the token on itself.'
+			'The contrast columns are WCAG 2 ratios of the token as text on that background, computed by the build. A ratio of 1.00:1 is the token on itself.'
 		);
+		md.push('');
+		md.push('### Lines');
+		md.push('');
+		md.push(
+			'A line is a colour mixed into transparent, so it is that colour at that alpha and what is seen depends on what is behind it. Each cell is the line as drawn over that background, and its contrast against that background.'
+		);
+		md.push('');
+		md.push(`| Token | Value | ${GROUNDS.map((g) => `Over \`${g}\``).join(' | ')} | Use |`);
+		md.push(`|---|---|${GROUNDS.map(() => '---').join('|')}|---|`);
+		for (const c of colours.filter((c) => c.mix)) {
+			const cells = GROUNDS.map((g) => {
+				const drawn = over(c.mix, g);
+				return `\`${toHex(drawn)}\` ${ratio(contrast(drawn, linearOf(g)))}`;
+			});
+			md.push(`| \`${c.name}\` | \`${c.value}\` | ${cells.join(' | ')} | ${c.use} |`);
+		}
 		md.push('');
 		md.push('### Pairs that put dark text on a colour');
 		md.push('');
 		md.push('| Text | Background | Ratio | Where |');
 		md.push('|---|---|---|---|');
-		md.push(
-			`| \`bg\` | \`accent\` | ${ratio(contrast(linearOf('bg'), linearOf('accent')))} | The primary button, the current segment |`
-		);
+		for (const pair of source.pairs) {
+			md.push(
+				`| \`${pair.text}\` | \`${pair.background}\` | ${ratio(contrast(linearOf(pair.text), linearOf(pair.background)))} | ${pair.where} |`
+			);
+		}
 	} else {
-		md.push('| Token | Value | Use |');
-		md.push('|---|---|---|');
-		for (const t of group.tokens) md.push(`| \`${t.name}\` | \`${t.value}\` | ${t.use} |`);
+		md.push('| Token | Value | From | Use |');
+		md.push('|---|---|---|---|');
+		for (const t of group.tokens) {
+			const from = originOf(group, t) === 'tailwind-default' ? 'Tailwind' : 'site';
+			md.push(`| \`${t.name}\` | \`${t.value}\` | ${from} | ${t.use} |`);
+		}
 	}
 }
 md.push('');
@@ -201,13 +291,18 @@ const tokensMd = md.join('\n');
 const previewData = {
 	version: pkg.version,
 	baseline: b,
-	colours: colours.map((c) => ({
-		name: c.name,
-		value: c.value,
-		hex: toHex(c.linear),
-		onBg: ratio(contrast(c.linear, linearOf('bg'))),
-		use: c.use
-	}))
+	colours: colours.map((c) => {
+		// A line is shown as it is drawn over the page.
+		const drawn = c.linear ?? over(c.mix, 'bg');
+		return {
+			name: c.name,
+			value: c.value,
+			hex: toHex(drawn),
+			onBg: ratio(contrast(drawn, linearOf('bg'))),
+			line: c.mix !== null,
+			use: c.use
+		};
+	})
 };
 const previewJs = `// Generated from tokens/tokens.json by scripts/build.mjs. Do not edit by hand.
 window.NINJA_DESIGN = ${JSON.stringify(previewData, null, '\t')};

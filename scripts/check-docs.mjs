@@ -34,7 +34,7 @@ const anchors = (text) =>
 
 const source = JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'));
 const tokens = new Set(source.groups.flatMap((g) => g.tokens.map((t) => t.name)));
-const families = /^--(color|font|text|tracking|spacing|radius|container|shadow)\b/;
+const families = /^--(color|font|text|tracking|spacing|radius|container|shadow|ease|default)\b/;
 
 const files = markdownFiles(root);
 for (const file of files) {

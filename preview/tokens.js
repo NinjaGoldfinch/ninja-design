@@ -1,6 +1,6 @@
 // Generated from tokens/tokens.json by scripts/build.mjs. Do not edit by hand.
 window.NINJA_DESIGN = {
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"baseline": {
 		"repository": "NinjaGoldfinch/ninjagoldfinch-lol",
 		"commit": "ed07ee06f31479aa83f30f07b8003020ce3134c3",

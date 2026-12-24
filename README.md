@@ -25,7 +25,7 @@ them.
 
 ## State
 
-Version 0.2.0 is the site's design as it stood on 2026-12-08, at commit
+Version 0.3.0 is the site's design as it stood on 2026-12-08, at commit
 `ed07ee0` of `ninjagoldfinch-lol`: the site after its redesign of 2026-12-05
 ([0005](docs/decisions/0005-re-baseline-on-the-redesigned-site.md)). Nothing
 was added to it and nothing was taken from the old recorder.
@@ -48,10 +48,10 @@ was added to it and nothing was taken from the old recorder.
 ## Use it
 
 Pin a tag, so a change here reaches a project only when that project asks for
-it. Until `v0.2.0` is tagged, pin a commit.
+it.
 
 ```sh
-pnpm add -D github:NinjaGoldfinch/ninja-design#v0.2.0
+pnpm add -D github:NinjaGoldfinch/ninja-design#v0.3.0
 ```
 
 The package names IBM Plex Sans and IBM Plex Mono and does not ship them. Load

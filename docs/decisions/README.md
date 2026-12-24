@@ -7,9 +7,10 @@ reopened every time.
 |---|---|---|
 | [0001](0001-the-site-is-the-baseline.md) | The site is the baseline; the old recorder's styles are not a source | Accepted |
 | [0002](0002-dark-theme-only.md) | Dark theme only | Accepted |
-| [0003](0003-one-meaning-per-colour.md) | One meaning per colour | Accepted |
+| [0003](0003-one-meaning-per-colour.md) | One meaning per colour | Superseded by 0006 |
 | [0004](0004-one-package-generated-from-one-file.md) | One package, generated from one file | Proposed |
 | [0005](0005-re-baseline-on-the-redesigned-site.md) | Re-baseline on the redesigned site | Proposed |
+| [0006](0006-our-team-is-blue.md) | Our team is blue, theirs is red | Accepted |
 
 ## Rules
 

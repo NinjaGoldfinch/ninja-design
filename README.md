@@ -34,6 +34,9 @@ was added to it and nothing was taken from the old recorder.
   scale, its radii and its transition defaults; the Tailwind defaults it
   relies on for the rest; its base rules, including the focus ring; its
   patterns written down; and its mark.
+- **Different from the site:** what `team-blue` and `team-red` mean. Here they
+  are our team and theirs; on the site they are the sides of the map
+  ([0006](docs/decisions/0006-our-team-is-blue.md)). The values are the site's.
 - **Not in it:** the font files, the icons, components, the site's shared
   utility classes, a light theme, and anything a desktop window needs that a
   web page does not. `DESIGN.md` lists these under "Not decided".

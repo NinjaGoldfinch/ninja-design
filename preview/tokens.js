@@ -136,7 +136,7 @@ window.NINJA_DESIGN = {
 			"hex": "#58a5e4",
 			"onBg": "7.23:1",
 			"line": false,
-			"use": "The Blue side of the map in a chart. Not a win."
+			"use": "Our team in a chart, whichever side of the map it played. Not a win, and not the Blue side."
 		},
 		{
 			"name": "--color-team-red",
@@ -144,7 +144,7 @@ window.NINJA_DESIGN = {
 			"hex": "#e36368",
 			"onBg": "5.70:1",
 			"line": false,
-			"use": "The Red side of the map in a chart. Not a loss."
+			"use": "Their team in a chart, whichever side of the map it played. Not a loss, and not the Red side."
 		}
 	]
 };

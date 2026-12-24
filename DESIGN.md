@@ -22,6 +22,10 @@ Read this before changing anything visual in a project that uses this package.
 - **Not a wish list.** Nothing here was invented to fill a gap. The gaps are
   listed under [Not decided](#not-decided), and stay there until a
   [decision](docs/decisions/README.md) closes them.
+- **In one place, not the site's rule.** What `team-blue` and `team-red` mean
+  is this package's own decision
+  ([0006](docs/decisions/0006-our-team-is-blue.md)). The site uses them for the
+  sides of the map.
 - **Not taken from the old recorder.** The styles in `ninja-recorder` are not a
   source for anything in this package
   ([0001](docs/decisions/0001-the-site-is-the-baseline.md)).
@@ -38,8 +42,8 @@ Each of these is the site's rule.
 2. **Dark only.** There is one theme
    ([0002](docs/decisions/0002-dark-theme-only.md)).
 3. **A colour has one meaning.** A win is `win`, a healthy server is `ok`, the
-   Blue side of the map is `team-blue`
-   ([0003](docs/decisions/0003-one-meaning-per-colour.md)).
+   player's own team is `team-blue`. That last meaning is this package's, not
+   the site's ([0006](docs/decisions/0006-our-team-is-blue.md)).
 4. **Lavender only where it means something.** `accent` is on the primary
    action, the logo mark, the focus ring, the 50% line of a win-rate bar, and
    League points. Nothing else is lavender: not a link, not a selected filter,
@@ -115,12 +119,18 @@ Six more tokens carry meaning. Use them only for that meaning.
 
 | Token | Means | Does not mean |
 |---|---|---|
-| `win` | A won game | A healthy state; the Blue side |
-| `loss` | A lost game, a death count, a form error, a critical incident | The Red side |
+| `win` | A won game | A healthy state; our team |
+| `loss` | A lost game, a death count, a form error, a critical incident | Their team |
 | `ok` | A healthy state | A win |
 | `warn` | Degraded but not down | An error |
-| `team-blue` | The Blue side of the map, in a chart | A win |
-| `team-red` | The Red side of the map, in a chart | A loss |
+| `team-blue` | Our team, in a chart, whichever side of the map it played | A win; the Blue side |
+| `team-red` | Their team, in a chart, whichever side of the map it played | A loss; the Red side |
+
+"Our team" is the team of the player the page or recording is about. When that
+team played the Red side it is still `team-blue`, so these two colours never
+say which side of the map a team was on
+([0006](docs/decisions/0006-our-team-is-blue.md)). What they mean in a view
+with no such player is [not decided](#not-decided).
 
 A figure drawn from one or two games takes no win or loss colour: the record
 beside a champion on a profile is `text-2` whether it is 0% or 100%.
@@ -623,7 +633,11 @@ it, the same element opens as a modal.
 
 ### Charts
 
-- The two sides are `team-blue` and `team-red`, never `win` and `loss`.
+- Our team is `team-blue` and theirs is `team-red`, whichever side of the map
+  each played, and never `win` and `loss`
+  ([0006](docs/decisions/0006-our-team-is-blue.md)). The site's one chart, the
+  gold difference on the match page, colours by side of the map instead:
+  `team-blue` is the Blue side (observed at `ed07ee0`).
 - A filled area fades from 50% of its colour at the line to 4% at the axis.
 - Grid lines and axes are `border` at reduced alpha, so the data sits above
   them.
@@ -658,6 +672,8 @@ These are open. Do not settle one inside a feature; write a
 | The two white highlights | `rgb(255 255 255 / 0.06)` on a raised ring and `rgb(255 255 255 / 0.25)` on the primary button are literals in the site's `src/app.css`. They are the only colours there that are not tokens |
 | Publishing the shared utilities | `card`, `control`, `btn` and the rest live in the site's `src/app.css`. This package publishes no classes. A second project writes them again from [Shared utilities](#shared-utilities) until a decision says otherwise |
 | Motion beyond a colour change | The site has a 150ms colour transition and a pressed scale. Whether a desktop application should have more is unasked |
+| Team colours where there is no "our team" | A match opened by itself, with no player picked out, has two teams and neither is ours. [0006](docs/decisions/0006-our-team-is-blue.md) does not cover it. The site colours such a match by side of the map |
+| The site's match page when a player is picked out | Opened from a profile, the page knows whose match it is, and its chart still colours by side of the map. Whether the site changes to follow 0006 is unasked |
 | `team-blue` beside the lavender | The site's brief says to check it in the match details and nudge it as `win` was nudged only if the two blur. It is unchanged. Unverified whether the check was made |
 | The mark's colours, and two marks | Three hex values that are not tokens. The header draws a lavender diamond instead of this mark. Which one a second project shows, and where, is unasked |
 | The pages the redesign did not rebuild | The match page and the champion page keep text glyphs for arrows, 6px steps and `font-medium` table headings. Whether they follow the boards' pattern is the site's to settle |

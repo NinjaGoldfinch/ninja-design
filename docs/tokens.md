@@ -23,8 +23,8 @@ Copied exactly from the site's `@theme` block, in its order.
 | `--color-loss` | `oklch(0.67 0.15 22)` | `#e26b6a` | 5.96:1 | 5.64:1 | 5.13:1 | A lost game, a death count, a form error, a critical incident. |
 | `--color-ok` | `oklch(0.76 0.15 150)` | `#61cb7c` | 9.44:1 | 8.93:1 | 8.12:1 | A healthy state, such as server status. Green, and never used for a win. |
 | `--color-warn` | `oklch(0.8 0.14 80)` | `#edb345` | 10.10:1 | 9.56:1 | 8.69:1 | Degraded but not down: a warning incident, a maintenance under way. |
-| `--color-team-blue` | `oklch(0.7 0.12 245)` | `#58a5e4` | 7.23:1 | 6.85:1 | 6.22:1 | The Blue side of the map in a chart. Not a win. |
-| `--color-team-red` | `oklch(0.66 0.16 20)` | `#e36368` | 5.70:1 | 5.39:1 | 4.90:1 | The Red side of the map in a chart. Not a loss. |
+| `--color-team-blue` | `oklch(0.7 0.12 245)` | `#58a5e4` | 7.23:1 | 6.85:1 | 6.22:1 | Our team in a chart, whichever side of the map it played. Not a win, and not the Blue side. |
+| `--color-team-red` | `oklch(0.66 0.16 20)` | `#e36368` | 5.70:1 | 5.39:1 | 4.90:1 | Their team in a chart, whichever side of the map it played. Not a loss, and not the Red side. |
 
 The sRGB column is the nearest hex value, for the places that cannot take `oklch()`, such as a window background set in a configuration file. The token is the `oklch()` value; the hex is derived from it and is never the source.
 

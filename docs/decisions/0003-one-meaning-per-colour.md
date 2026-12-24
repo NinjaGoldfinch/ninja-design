@@ -1,6 +1,6 @@
 # 0003: One meaning per colour
 
-- **Status:** Accepted
+- **Status:** Superseded by 0006
 - **Date:** 2026-12-05 (recorded; the decision is older)
 - **Rests on:** `ninjagoldfinch-lol` at commit `4f1cfb0`: the comments in `src/app.css`, and how the components use the tokens
 
